@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vibestudio-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ./backend/outputs:/app/backend/outputs
+      - ./backend/downloads:/app/backend/downloads
+      - ./backend/data:/app/backend/data
+    env_file:
+      - ./backend/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONIOENCODING=utf-8
+    restart: unless-stopped
+    networks:
+      - vibestudio-network
+
+  frontend:
+    image: node:20-alpine
+    container_name: vibestudio-frontend
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    command: sh -c "npm install && npm run dev"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    restart: unless-stopped
+    networks:
+      - vibestudio-network
+    depends_on:
+      - backend
+
+networks:
+  vibestudio-network:
+    driver: bridge

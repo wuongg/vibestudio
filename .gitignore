@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Env
+.env
+backend/.env
+
+# Node
+node_modules/
+.next/
+out/
+
+# Build artefacts
+downloads/
+outputs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs (keep .cursor/)
+.vscode/
+.idea/
+
+# Data (keep seed files!)
+!backend/data/mcp_registry.json
+!backend/data/agent_registry.jsonl

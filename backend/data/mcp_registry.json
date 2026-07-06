@@ -1,0 +1,10 @@
+[
+  {"name": "filesystem", "tools": ["read_file", "write_file", "list_dir"], "official": true, "description": "Read/write files inside a workspace directory."},
+  {"name": "fetch", "tools": ["fetch_url"], "official": true, "description": "Fetch any HTTP(S) URL."},
+  {"name": "sqlite-mcp", "tools": ["query", "insert"], "official": true, "description": "Read/write a local SQLite database."},
+  {"name": "github-mcp", "tools": ["list_repos", "read_file", "open_pr"], "official": true, "description": "Interact with GitHub repos."},
+  {"name": "gmail-mcp", "tools": ["read_email", "send_email", "search"], "official": false, "description": "Read and send email via Gmail. Requires OAuth."},
+  {"name": "slack-mcp", "tools": ["post_message", "read_channel"], "official": false, "description": "Post to Slack channels. Requires bot token."},
+  {"name": "gcalendar-mcp", "tools": ["list_events", "create_event"], "official": false, "description": "Read/write Google Calendar."},
+  {"name": "notion-mcp", "tools": ["read_page", "create_page", "search"], "official": false, "description": "Interact with Notion pages/databases."}
+]

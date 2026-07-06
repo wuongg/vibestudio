@@ -1,0 +1,1 @@
+Categorize my expenses from a CSV and flag anomalies
